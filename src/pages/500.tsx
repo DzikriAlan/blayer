@@ -1,39 +1,21 @@
 import type { NextPage } from 'next'
 import Head from 'next/head'
 
-import AppShell from '@/components/app-shell'
-import ErrorView from '@/components/error-view'
+import LandingError from '@/features/landing/components/landingError'
+import LandingShell from '@/features/landing/components/landingShell'
 
-const SERVER_ERROR_LINKS = [
-  {
-    href: '/api/health',
-    label: 'Status layanan',
-    description: 'Periksa kesiapan aplikasi, basis data, dan rate limit.',
-  },
-  {
-    href: '/',
-    label: 'Beranda',
-    description: 'Coba buka halaman depan; kegagalan biasanya hanya sesaat.',
-  },
-]
-
-const ServerErrorPage: NextPage = () => {
+const ErrorPage: NextPage = () => {
   return (
     <>
       <Head>
-        <title>Terjadi Kesalahan — BLAYER</title>
+        <title>Something went wrong — Blayer</title>
         <meta name="robots" content="noindex" />
       </Head>
-      <AppShell>
-        <ErrorView
-          code="500"
-          title={'Ada yang rusak\ndi sisi kami'}
-          subtitle="Permintaanmu gagal diproses di server. Coba muat ulang halamannya; kalau masih gagal, tunggu sebentar lalu ulangi."
-          links={SERVER_ERROR_LINKS}
-        />
-      </AppShell>
+      <LandingShell>
+        <LandingError code="500" title="Something broke on our side." subtitle="Try reloading the page. If it keeps happening, give us a minute." />
+      </LandingShell>
     </>
   )
 }
 
-export default ServerErrorPage
+export default ErrorPage

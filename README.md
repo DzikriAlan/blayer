@@ -445,17 +445,7 @@ Estimasi dan metrik suksesnya ada di [PRD.md](./PRD.md).
 
 ## Dokumentasi
 
-Situs dokumentasinya ada di dalam aplikasi ini, di **`/docs`** — dibangun dengan
-[Fumadocs](https://fumadocs.dev) dan berisi jalur pemula dari pasang sampai
-memanggil agent dari aplikasi lain. Isinya ditulis sebagai MDX di
-[`content/docs/`](./content/docs), jadi menambah halaman cukup membuat satu
-berkas dan mendaftarkannya di `meta.json`.
-
-```bash
-npm run dev     # http://localhost:3002/docs
-```
-
-Berkas rujukan yang lebih dalam tetap di repositori:
+Berkas rujukan ada di repositori:
 
 - **[docs/AGENT_API.md](./docs/AGENT_API.md)** — rute Agent API, kredensial, tool, konfirmasi, contoh permintaan, dan kode kesalahannya
 - **[docs/SELF_HOSTING.md](./docs/SELF_HOSTING.md)** — menjalankan Blayer sendiri lewat Docker Compose atau tanpa Docker

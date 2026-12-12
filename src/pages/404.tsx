@@ -1,34 +1,21 @@
 import type { NextPage } from 'next'
 import Head from 'next/head'
 
-import AppShell from '@/components/app-shell'
-import ErrorView from '@/components/error-view'
+import LandingError from '@/features/landing/components/landingError'
+import LandingShell from '@/features/landing/components/landingShell'
 
-const NOT_FOUND_LINKS = [
-  {
-    href: '/',
-    label: 'Beranda',
-    description: 'Lihat video terbaru tentang Indonesia hari ini.',
-  },
-]
-
-const NotFoundPage: NextPage = () => {
+const ErrorPage: NextPage = () => {
   return (
     <>
       <Head>
-        <title>Halaman Tidak Ditemukan — BLAYER</title>
+        <title>Page not found — Blayer</title>
         <meta name="robots" content="noindex" />
       </Head>
-      <AppShell>
-        <ErrorView
-          code="404"
-          title={'Halaman ini\ntidak ada'}
-          subtitle="Alamatnya mungkin salah ketik, atau halamannya memang belum ada. Halaman depan tetap bisa dibuka."
-          links={NOT_FOUND_LINKS}
-        />
-      </AppShell>
+      <LandingShell>
+        <LandingError code="404" title="This page wandered off." subtitle="The address may be mistyped, or the page no longer exists." />
+      </LandingShell>
     </>
   )
 }
 
-export default NotFoundPage
+export default ErrorPage

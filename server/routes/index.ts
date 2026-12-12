@@ -1,7 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 
 import { healthModule } from '@server/features/health/module'
-import { videosModule } from '@server/features/videos/module'
 import { notFoundError } from '@server/shared/http-error'
 import { logger } from '@server/shared/utils/logger.util'
 import { sendError } from '@server/shared/response'
@@ -17,10 +16,6 @@ interface Route {
 // Detail HTTP tetap di controller, dan file ini tidak memuat business logic.
 const routes: Route[] = [
   { path: 'health', handler: healthModule.status },
-
-  { path: 'v1/videos', handler: videosModule.list },
-  { path: 'v1/videos/search', handler: videosModule.search },
-  { path: 'v1/videos/:videoId', handler: videosModule.detail },
 ]
 
 const matched = routes.map((route) => ({

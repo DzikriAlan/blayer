@@ -1,73 +1,45 @@
-import { render, screen } from '@testing-library/react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import NotFoundPage from '@/pages/404'
 import ServerErrorPage from '@/pages/500'
+import Home from '@/pages/index'
 
-vi.mock('next/router', () => ({
-  useRouter: () => ({ asPath: '/tidak-ada', replace: vi.fn() }),
-}))
+describe('landing page', () => {
+  afterEach(() => window.localStorage.clear())
 
-const renderPage = (ui: React.ReactElement) => {
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
+  it('menampilkan judul, katalog template, dan semua bagian navigasi', () => {
+    render(<Home />)
+
+    expect(screen.getByRole('heading', { level: 1, name: /skip months of ui work/i })).toBeInTheDocument()
+    expect(screen.getAllByText('Ledger').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Holdings').length).toBeGreaterThan(0)
+    for (const id of ['templates', 'system', 'included', 'pricing']) {
+      expect(document.getElementById(id)).not.toBeNull()
+    }
   })
 
-  return render(
-    <QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>
-  )
-}
+  it('tombol ID mengganti teks ke bahasa Indonesia', () => {
+    render(<Home />)
 
-describe('halaman tidak ditemukan', () => {
-  it('TC-33 menyebut kode dan penjelasan yang bisa ditindaklanjuti', () => {
-    renderPage(<NotFoundPage />)
-
-    expect(screen.getByText('ERROR 404')).toBeInTheDocument()
-    expect(
-      screen.getByRole('heading', { name: /tidak ada/i })
-    ).toBeInTheDocument()
-    expect(screen.getByText(/salah ketik/i)).toBeInTheDocument()
-  })
-
-  it('TC-33 menawarkan jalan keluar, bukan jalan buntu', () => {
-    renderPage(<NotFoundPage />)
-
-    expect(
-      screen.getByRole('link', { name: /Kembali ke Beranda/ })
-    ).toHaveAttribute('href', '/')
-    expect(screen.getByRole('link', { name: /^Beranda/ })).toHaveAttribute(
-      'href',
-      '/'
-    )
-  })
-
-  it('TC-33 memakai rangka halaman dengan logo dan toggle tema', () => {
-    renderPage(<NotFoundPage />)
-
-    expect(
-      screen.getByRole('link', { name: /Blayer, ke beranda/ })
-    ).toHaveAttribute('href', '/')
-    expect(screen.getByRole('button', { name: /Ganti ke mode (terang|gelap)/ })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'id' }))
+    expect(screen.getByRole('heading', { level: 1, name: /tak perlu desain dari nol/i })).toBeInTheDocument()
+    expect(document.documentElement.lang).toBe('id')
   })
 })
 
-describe('halaman kesalahan server', () => {
-  it('TC-33 membedakan dirinya dari halaman tidak ditemukan', () => {
-    renderPage(<ServerErrorPage />)
+describe('halaman kesalahan', () => {
+  it('404 menyebut kodenya dan menyediakan jalan pulang', () => {
+    render(<NotFoundPage />)
 
-    expect(screen.getByText('ERROR 500')).toBeInTheDocument()
-    expect(
-      screen.getByRole('heading', { name: /di sisi kami/i })
-    ).toBeInTheDocument()
-    expect(screen.getByText(/muat ulang/i)).toBeInTheDocument()
+    expect(screen.getByText('Error 404')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/')
   })
 
-  it('TC-33 tetap menyediakan jalan kembali ke aplikasi', () => {
-    renderPage(<ServerErrorPage />)
+  it('500 berbeda dari 404', () => {
+    render(<ServerErrorPage />)
 
-    expect(
-      screen.getByRole('link', { name: /Kembali ke Beranda/ })
-    ).toHaveAttribute('href', '/')
+    expect(screen.getByText('Error 500')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /broke on our side/ })).toBeInTheDocument()
   })
 })
