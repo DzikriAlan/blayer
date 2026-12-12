@@ -9,11 +9,12 @@ interface Props {
 
 // Jangkauan tarikan kursor (px) dan kekuatannya
 const RADIUS = 150
-const PULL = 0.2
-const MAX_SCALE = 0.045
+const LIFT = 0.12
+const SPREAD = 0.1
+const MAX_SCALE = 0.08
 const EASE = 0.18
 
-// Judul hero: tiap huruf tertarik ke arah kursor, membesar sedikit, berputar dan berubah biru
+// Judul hero: huruf dekat kursor terangkat, membesar dan berubah biru; huruf saling menjauh agar tidak berdempet
 export default function LandingMagneticTitle({ text, className }: Props) {
   const rootRef = useRef<HTMLHeadingElement>(null)
 
@@ -40,13 +41,13 @@ export default function LandingMagneticTitle({ text, className }: Props) {
           const dx = pointer.x - (rect.left + rect.width / 2 - current.x)
           const dy = pointer.y - (rect.top + rect.height * 0.6 - current.y)
           const p = Math.exp(-(dx * dx + dy * dy) / (RADIUS * RADIUS))
-          target = { x: dx * PULL * p, y: dy * PULL * p, p }
+          target = { x: -dx * SPREAD * p, y: dy * LIFT * p, p }
         }
         current.x += (target.x - current.x) * EASE
         current.y += (target.y - current.y) * EASE
         current.p += (target.p - current.p) * EASE
         if (Math.abs(target.x - current.x) + Math.abs(target.y - current.y) + Math.abs(target.p - current.p) > 0.002) moving = true
-        char.style.transform = `translate(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px) rotate(${(current.x * 1.4).toFixed(2)}deg) scale(${(1 + MAX_SCALE * current.p).toFixed(4)})`
+        char.style.transform = `translate(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px) scale(${(1 + MAX_SCALE * current.p).toFixed(4)})`
         char.style.setProperty('--mgl-p', `${(current.p * 100).toFixed(1)}%`)
       })
       frame = moving ? requestAnimationFrame(tick) : 0
