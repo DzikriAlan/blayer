@@ -84,7 +84,7 @@ export function LandingTemplates() {
           {t.templates.preview}
         </a>
       </LandingHeading>
-      <div className="marquee-fade relative mt-14 flex flex-col gap-5">
+      <div className="marquee-fade pointer-events-none relative mt-14 flex select-none flex-col gap-5">
         {rows.map((row, rowIndex) => (
           <div key={rowIndex} className="marquee-row overflow-hidden">
             <ul className={cn('marquee m-0 flex w-max list-none p-0', rowIndex === 1 && 'marquee-reverse')}>
