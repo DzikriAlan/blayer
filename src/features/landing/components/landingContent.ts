@@ -1,11 +1,23 @@
 // Seluruh teks dan data landing page di satu tempat (Inggris + Indonesia) supaya mudah diganti tanpa menyentuh tata letak.
 
+import type { StaticImageData } from 'next/image'
+
+import arunamiAnalytics from '@/assets/templates/arunami-analytics.webp'
+import arunamiCompliance from '@/assets/templates/arunami-compliance.webp'
+import arunamiContracts from '@/assets/templates/arunami-contracts.webp'
+import arunamiReporting from '@/assets/templates/arunami-reporting.webp'
+import finalyticsAssistant from '@/assets/templates/finalytics-assistant.webp'
+import finalyticsInvoices from '@/assets/templates/finalytics-invoices.webp'
+import finalyticsOverview from '@/assets/templates/finalytics-overview.webp'
+import finalyticsReports from '@/assets/templates/finalytics-reports.webp'
+
 export type Locale = 'en' | 'id'
 
 export const LOCALES: Locale[] = ['en', 'id']
 
+// Gambar diimpor langsung: nama file diberi hash (cache browser permanen) dan pratinjau blur tersedia otomatis
 export interface Screen {
-  image: string
+  image: StaticImageData
   label: string
 }
 
@@ -19,11 +31,11 @@ export interface Product {
 }
 
 const SCREENS = {
-  ledger: ['/images/templates/finalytics-overview.webp', '/images/templates/finalytics-reports.webp', '/images/templates/finalytics-invoices.webp', '/images/templates/finalytics-assistant.webp'],
-  holdings: ['/images/templates/arunami-analytics.webp', '/images/templates/arunami-compliance.webp', '/images/templates/arunami-contracts.webp', '/images/templates/arunami-reporting.webp'],
+  ledger: [finalyticsOverview, finalyticsReports, finalyticsInvoices, finalyticsAssistant],
+  holdings: [arunamiAnalytics, arunamiCompliance, arunamiContracts, arunamiReporting],
 }
 
-const withImages = (images: string[], labels: string[]): Screen[] => images.map((image, index) => ({ image, label: labels[index] }))
+const withImages = (images: StaticImageData[], labels: string[]): Screen[] => images.map((image, index) => ({ image, label: labels[index] }))
 
 // Harga masih contoh, ganti sebelum dijual
 const PRICE = { single: '$49', bundle: '$149' }
@@ -39,6 +51,8 @@ const en = {
     cta: 'Browse templates',
     language: 'Language',
     toDark: 'Switch to dark mode',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
     toLight: 'Switch to light mode',
   },
   hero: {
@@ -176,6 +190,8 @@ const id: LandingCopy = {
     cta: 'Lihat template',
     language: 'Bahasa',
     toDark: 'Ganti ke mode gelap',
+    openMenu: 'Buka menu',
+    closeMenu: 'Tutup menu',
     toLight: 'Ganti ke mode terang',
   },
   hero: {

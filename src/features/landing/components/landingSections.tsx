@@ -18,11 +18,8 @@ export function LandingHero() {
   const { t } = useLocale()
 
   return (
-    <section id="start" aria-label="Intro" className="relative w-full scroll-mt-16 overflow-hidden dark:bg-[linear-gradient(#000001_8%,#111114_72%,hsl(var(--background)))]">
+    <section id="start" aria-label="Intro" className="relative w-full scroll-mt-16 overflow-hidden dark:bg-[linear-gradient(#000001_30%,#0c0c0f_75%,hsl(var(--background)))]">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_45%_at_15%_35%,rgba(59,130,246,0.07),transparent_70%),radial-gradient(40%_45%_at_85%_25%,rgba(59,130,246,0.08),transparent_70%),radial-gradient(50%_40%_at_50%_0%,rgba(59,130,246,0.06),transparent_70%)] dark:hidden" />
-      {/* Mode gelap: latar tetap gelap, hanya sorotan putih tipis di atas dan garis cahaya halus */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(55%_38%_at_50%_0%,rgba(255,255,255,0.045),transparent_75%)] dark:block" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent)] dark:block" />
       <div className={cn(CONTAINER, 'relative flex flex-col items-center pt-[72px] text-center')}>
         <a href="#templates" className="flex h-8 items-center gap-1.5 rounded-full bg-card pl-3.5 pr-3 text-[13.5px] font-medium text-ink shadow-[0_0_0_1px_var(--c-line),0_1px_2px_rgba(16,24,40,0.05)] transition-shadow hover:shadow-[0_0_0_1px_var(--c-line-hover),0_2px_6px_rgba(16,24,40,0.08)]">
           {t.hero.badge}
@@ -91,7 +88,7 @@ export function LandingTemplates() {
               {[...row, ...row].map((card, index) => (
                 <li key={index} aria-hidden={index >= row.length} className="flex w-[250px] shrink-0 flex-col gap-2.5 pr-4 sm:w-[316px]">
                   <div className="relative aspect-[3/2] overflow-hidden rounded-[10px] bg-card shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
-                    <Image src={card.image} alt={index >= row.length ? '' : `${card.product.name} — ${card.label}`} fill sizes="300px" className="object-cover object-left-top" />
+                    <Image src={card.image} alt={index >= row.length ? '' : `${card.product.name} — ${card.label}`} fill placeholder="blur" sizes="300px" className="object-cover object-left-top" />
                   </div>
                   <p className="m-0 flex items-baseline gap-2 text-[14px]">
                     <span className="font-medium text-[#fafafa]">{card.product.name}</span>
@@ -158,7 +155,7 @@ export function LandingEditing() {
         <div className={cn('pointer-events-none absolute inset-0', GLOW)} />
         <div className="absolute -right-24 top-10 hidden w-[520px] overflow-hidden sm:block rounded-[16px] bg-card shadow-[0_0_0_1px_var(--c-line),0_24px_48px_-20px_rgba(16,24,40,0.25)]">
           <div className="relative aspect-[4/3]">
-            <Image src={ledger.screens[1].image} alt="" fill sizes="520px" className="object-cover object-top" />
+            <Image src={ledger.screens[1].image} alt="" fill placeholder="blur" sizes="520px" className="object-cover object-top" />
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-[280px] rounded-[16px] bg-card p-4 sm:mx-0 shadow-[0_0_0_1px_var(--c-line),0_16px_40px_-12px_rgba(16,24,40,0.22)]">
@@ -172,7 +169,7 @@ export function LandingEditing() {
             <span className="text-[12.5px] text-muted-foreground">{t.system.panelColor}</span>
             <div className="flex gap-2">
               {SWATCHES.map((color, index) => (
-                <span key={color} className={cn('h-7 w-7 rounded-full', index === 1 && 'ring-2 ring-primary ring-offset-2 ring-offset-card')} style={{ background: color }} />
+                <span key={color} className={cn('h-7 w-7 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]', index === 1 && 'ring-2 ring-primary ring-offset-2 ring-offset-card')} style={{ background: color }} />
               ))}
             </div>
           </div>
@@ -234,7 +231,7 @@ export function LandingFeatures() {
   return (
     <section aria-label={t.features.title} className={cn(CONTAINER, 'flex flex-col gap-14 pt-36')}>
       <LandingHeading title={t.features.title} subtitle={t.features.subtitle} />
-      <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
+      <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-3">
         <FeatureCard icon={Icon.calendar} title={period.title} description={period.text} className="md:col-span-2">
           <LandingDatePicker />
         </FeatureCard>
@@ -280,7 +277,7 @@ export function LandingFeatures() {
             </div>
           </div>
         </FeatureCard>
-        <FeatureCard icon={Icon.layers} title={states.title} description={states.text} className="md:col-span-3">
+        <FeatureCard icon={Icon.layers} title={states.title} description={states.text} className="md:col-span-2 lg:col-span-3">
           <div className="flex items-center gap-4">
             {['loading', 'empty', 'error'].map((state) => (
               <div key={state} className={cn('flex w-[190px] flex-col gap-3 rounded-[14px] bg-card p-4 shadow-[0_0_0_1px_var(--c-line)]', state === 'empty' ? 'anim-float -translate-y-2 shadow-[0_0_0_1px_var(--c-line),0_20px_40px_-12px_rgba(16,24,40,0.2)]' : 'hidden opacity-80 sm:flex')}>
@@ -516,7 +513,7 @@ export function LandingClosing() {
     <section aria-label={t.closing.title} className={cn(CONTAINER, 'pb-28 pt-36')}>
       <div data-reveal className="relative flex flex-col items-center overflow-hidden rounded-[28px] bg-gradient-to-b from-[var(--c-surface)] to-[var(--c-raise-bottom)] px-5 pb-16 pt-14 text-center shadow-[0_0_0_1px_var(--c-line)]">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-60 bg-[radial-gradient(45%_70%_at_50%_0%,rgba(59,130,246,0.14),transparent_70%)] dark:opacity-40" />
-        <BrandMark className="relative h-[52px] w-[52px] drop-shadow-[0_8px_16px_rgba(37,99,235,0.35)] dark:drop-shadow-[0_6px_14px_rgba(37,99,235,0.25)]" />
+        <BrandMark className="relative h-[52px] w-[52px] drop-shadow-[0_8px_16px_rgba(16,24,40,0.25)] dark:drop-shadow-[0_6px_14px_rgba(59,130,246,0.2)]" />
         <h2 className="relative m-0 mt-6 text-balance font-display text-[34px] font-medium leading-[1.08] tracking-[-0.03em] text-ink sm:text-section">{t.closing.title}</h2>
         <p className="relative m-0 mt-4 text-[17px] text-muted-foreground sm:text-lead">{t.closing.subtitle}</p>
         <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">

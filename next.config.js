@@ -45,6 +45,8 @@ const nextConfig = {
   ...(process.env.BLAYER_STANDALONE ? { output: 'standalone' } : {}),
   distDir: process.env.NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
+  // Gambar hasil optimasi disimpan lama di cache browser/CDN supaya tampil langsung saat halaman dibuka ulang
+  images: { minimumCacheTTL: 2678400 },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },

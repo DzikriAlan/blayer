@@ -4,18 +4,13 @@ interface IconProps {
   className?: string
 }
 
+// Ikon logo sama dengan favicon: kotak hitam dengan bintang biru; garis tepi tipis agar tetap terlihat di latar gelap
 export function BrandMark({ className }: IconProps) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden>
-      <defs>
-        <linearGradient id="bm-g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#5b9bff" />
-          <stop offset="1" stopColor="#2563eb" />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" rx="11" fill="url(#bm-g)" />
-      <path d="M13 10.5v19M13 22.5c0-4 2.6-6.5 6.3-6.5 3.8 0 6.7 2.8 6.7 6.8S23.1 29.5 19.3 29.5c-3.7 0-6.3-2.7-6.3-7z" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" />
-      <circle cx="30.5" cy="10.5" r="2.6" fill="#fff" />
+    <svg viewBox="0 0 64 64" className={className} aria-hidden>
+      <rect width="64" height="64" rx="14" fill="#000" />
+      <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#fff" strokeOpacity="0.12" strokeWidth="1.5" />
+      <path d="M32 14v36M16.4 23l31.2 18M16.4 41l31.2-18" stroke="#3b82f6" strokeWidth="7" strokeLinecap="round" />
     </svg>
   )
 }
