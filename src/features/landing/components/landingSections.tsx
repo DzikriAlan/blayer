@@ -11,17 +11,20 @@ import { STACK_ICONS } from './landingStackIcons'
 
 const CONTAINER = 'mx-auto w-full max-w-page px-5 min-[1152px]:px-0'
 // Cahaya biru lembut di belakang ilustrasi
-const GLOW = 'bg-[radial-gradient(60%_60%_at_50%_0%,rgba(59,130,246,0.12),transparent_70%)]'
-const tile = 'rounded-[8px] bg-white shadow-[0_0_0_1px_#ececee,0_1px_2px_rgba(16,24,40,0.05)]'
+const GLOW = 'bg-[radial-gradient(60%_60%_at_50%_0%,rgba(59,130,246,0.12),transparent_70%)] dark:bg-[radial-gradient(60%_60%_at_50%_0%,rgba(59,130,246,0.05),transparent_70%)]'
+const tile = 'rounded-[8px] bg-card shadow-[0_0_0_1px_var(--c-line),0_1px_2px_rgba(16,24,40,0.05)]'
 
 export function LandingHero() {
   const { t } = useLocale()
 
   return (
-    <section id="start" aria-label="Intro" className="relative w-full scroll-mt-16 overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_45%_at_15%_35%,rgba(59,130,246,0.07),transparent_70%),radial-gradient(40%_45%_at_85%_25%,rgba(59,130,246,0.08),transparent_70%),radial-gradient(50%_40%_at_50%_0%,rgba(59,130,246,0.06),transparent_70%)]" />
+    <section id="start" aria-label="Intro" className="relative w-full scroll-mt-16 overflow-hidden dark:bg-[linear-gradient(#000001_8%,#111114_72%,hsl(var(--background)))]">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_45%_at_15%_35%,rgba(59,130,246,0.07),transparent_70%),radial-gradient(40%_45%_at_85%_25%,rgba(59,130,246,0.08),transparent_70%),radial-gradient(50%_40%_at_50%_0%,rgba(59,130,246,0.06),transparent_70%)] dark:hidden" />
+      {/* Mode gelap: latar tetap gelap, hanya sorotan putih tipis di atas dan garis cahaya halus */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(55%_38%_at_50%_0%,rgba(255,255,255,0.045),transparent_75%)] dark:block" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent)] dark:block" />
       <div className={cn(CONTAINER, 'relative flex flex-col items-center pt-[72px] text-center')}>
-        <a href="#templates" className="flex h-8 items-center gap-1.5 rounded-full bg-white pl-3.5 pr-3 text-[13.5px] font-medium text-ink shadow-[0_0_0_1px_#ececee,0_1px_2px_rgba(16,24,40,0.05)] transition-shadow hover:shadow-[0_0_0_1px_#dcdde0,0_2px_6px_rgba(16,24,40,0.08)]">
+        <a href="#templates" className="flex h-8 items-center gap-1.5 rounded-full bg-card pl-3.5 pr-3 text-[13.5px] font-medium text-ink shadow-[0_0_0_1px_var(--c-line),0_1px_2px_rgba(16,24,40,0.05)] transition-shadow hover:shadow-[0_0_0_1px_var(--c-line-hover),0_2px_6px_rgba(16,24,40,0.08)]">
           {t.hero.badge}
           <Icon.arrow className="h-3.5 w-3.5" />
         </a>
@@ -36,9 +39,9 @@ export function LandingHero() {
           </a>
         </div>
 
-        <div className="relative mt-14 w-[calc(100%+20px)] max-w-[1194px] sm:w-[1194px] sm:max-w-[calc(100vw-40px)]">
-          <div aria-hidden className="pointer-events-none absolute -inset-x-20 -top-10 bottom-10 bg-[radial-gradient(50%_50%_at_50%_40%,rgba(59,130,246,0.12),transparent_70%)]" />
-          <div className="relative">
+        <div className="relative mt-14 w-[calc(100%+20px)] max-w-[800px] pb-[40px] sm:w-[800px] sm:max-w-[calc(100vw-40px)] sm:pb-[72px]">
+          <div aria-hidden className="pointer-events-none absolute -inset-x-20 -top-10 bottom-10 bg-[radial-gradient(50%_50%_at_50%_40%,rgba(59,130,246,0.12),transparent_70%)] dark:hidden" />
+          <div className="relative z-10">
             <LandingShowcase />
           </div>
         </div>
@@ -87,7 +90,7 @@ export function LandingTemplates() {
             <ul className={cn('marquee m-0 flex w-max list-none p-0', rowIndex === 1 && 'marquee-reverse')}>
               {[...row, ...row].map((card, index) => (
                 <li key={index} aria-hidden={index >= row.length} className="flex w-[250px] shrink-0 flex-col gap-2.5 pr-4 sm:w-[316px]">
-                  <div className="relative aspect-[3/2] overflow-hidden rounded-[10px] bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
+                  <div className="relative aspect-[3/2] overflow-hidden rounded-[10px] bg-card shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
                     <Image src={card.image} alt={index >= row.length ? '' : `${card.product.name} — ${card.label}`} fill sizes="300px" className="object-cover object-left-top" />
                   </div>
                   <p className="m-0 flex items-baseline gap-2 text-[14px]">
@@ -114,7 +117,7 @@ export function LandingTestimonials() {
         {t.reasons.map((item, index) => {
           const ReasonIcon = REASON_ICONS[index]
           return (
-            <li key={item.title} data-reveal className="flex flex-col gap-5 rounded-[18px] bg-gradient-to-b from-[#fafafa] to-[#f3f3f4] p-[30px] shadow-[0_0_0_1px_#ececee,0_12px_24px_-12px_rgba(16,24,40,0.12)]">
+            <li key={item.title} data-reveal className="flex flex-col gap-5 rounded-[18px] bg-gradient-to-b from-[var(--c-raise-top)] to-[var(--c-raise-bottom)] p-[30px] shadow-[0_0_0_1px_var(--c-line),0_12px_24px_-12px_rgba(16,24,40,0.12)]">
               <span className="btn-blue anim-sheen h-10 w-10 rounded-[11px] px-0" style={{ '--sheen-delay': `${index * 0.6}s` } as React.CSSProperties}>
                 <ReasonIcon className="h-[18px] w-[18px]" />
               </span>
@@ -142,7 +145,7 @@ export function LandingEditing() {
         <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
           {t.system.points.map((point) => (
             <li key={point} className="flex items-center gap-3 text-[16px] text-ink">
-              <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#eaf1ff] text-primary">
+              <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[color:var(--c-tint)] text-primary">
                 <Icon.check className="h-3 w-3" />
               </span>
               {point}
@@ -151,14 +154,14 @@ export function LandingEditing() {
         </ul>
       </div>
 
-      <div data-reveal aria-hidden className="bg-dots relative min-h-[420px] overflow-hidden rounded-[26px] bg-gradient-to-br from-[#f2f6ff] to-[#f6f6f8] p-6 shadow-[0_0_0_1px_#e9edf5] sm:p-9">
+      <div data-reveal aria-hidden className="bg-dots relative min-h-[420px] overflow-hidden rounded-[26px] bg-gradient-to-br from-[var(--c-tint-soft)] to-[var(--c-sunk)] p-6 shadow-[0_0_0_1px_var(--c-line)] sm:p-9">
         <div className={cn('pointer-events-none absolute inset-0', GLOW)} />
-        <div className="absolute -right-24 top-10 hidden w-[520px] overflow-hidden sm:block rounded-[16px] bg-white shadow-[0_0_0_1px_#ececee,0_24px_48px_-20px_rgba(16,24,40,0.25)]">
+        <div className="absolute -right-24 top-10 hidden w-[520px] overflow-hidden sm:block rounded-[16px] bg-card shadow-[0_0_0_1px_var(--c-line),0_24px_48px_-20px_rgba(16,24,40,0.25)]">
           <div className="relative aspect-[4/3]">
             <Image src={ledger.screens[1].image} alt="" fill sizes="520px" className="object-cover object-top" />
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-[280px] rounded-[16px] bg-white p-4 sm:mx-0 shadow-[0_0_0_1px_#ececee,0_16px_40px_-12px_rgba(16,24,40,0.22)]">
+        <div className="relative mx-auto w-full max-w-[280px] rounded-[16px] bg-card p-4 sm:mx-0 shadow-[0_0_0_1px_var(--c-line),0_16px_40px_-12px_rgba(16,24,40,0.22)]">
           <div className="flex items-center gap-2.5 border-b border-border pb-3">
             <span className="btn-blue h-7 w-7 rounded-[8px] px-0">
               <Icon.palette className="h-3.5 w-3.5" />
@@ -169,11 +172,11 @@ export function LandingEditing() {
             <span className="text-[12.5px] text-muted-foreground">{t.system.panelColor}</span>
             <div className="flex gap-2">
               {SWATCHES.map((color, index) => (
-                <span key={color} className={cn('h-7 w-7 rounded-full', index === 1 && 'ring-2 ring-primary ring-offset-2')} style={{ background: color }} />
+                <span key={color} className={cn('h-7 w-7 rounded-full', index === 1 && 'ring-2 ring-primary ring-offset-2 ring-offset-card')} style={{ background: color }} />
               ))}
             </div>
           </div>
-          <div className="mt-3 flex flex-col gap-1.5 rounded-[10px] bg-[#f5f8ff] p-2 shadow-[0_0_0_1px_#bcd2ff]">
+          <div className="mt-3 flex flex-col gap-1.5 rounded-[10px] bg-[color:var(--c-tint-soft)] p-2 shadow-[0_0_0_1px_var(--c-tint-line)]">
             <span className="text-[12.5px] text-muted-foreground">{t.system.panelRadius}</span>
             <span className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1 text-center text-[12.5px]">
               <span className="flex h-7 items-center justify-center text-muted-foreground">4px</span>
@@ -183,7 +186,7 @@ export function LandingEditing() {
           </div>
           <div className="mt-3 flex flex-col gap-1.5">
             <span className="text-[12.5px] text-muted-foreground">{t.system.panelFont}</span>
-            <span className="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13.5px] text-ink shadow-[0_0_0_1px_#e4e4e7]">
+            <span className="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13.5px] text-ink shadow-[0_0_0_1px_var(--c-line-2)]">
               Inter
               <Icon.chevron className="h-3.5 w-3.5 text-muted-foreground" />
             </span>
@@ -208,7 +211,7 @@ const FeatureCard = ({ icon: FeatureIcon, title, description, className, childre
       {children}
     </div>
     <div className="flex items-start gap-3.5 px-6 pb-6">
-      <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[10px] bg-white text-ink shadow-[0_0_0_1px_#e4e4e7,0_1px_2px_rgba(16,24,40,0.05)]">
+      <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[10px] bg-card text-ink shadow-[0_0_0_1px_var(--c-line-2),0_1px_2px_rgba(16,24,40,0.05)]">
         <FeatureIcon className="h-4 w-4" />
       </span>
       <div className="flex flex-col gap-1 pt-1">
@@ -220,9 +223,9 @@ const FeatureCard = ({ icon: FeatureIcon, title, description, className, childre
 )
 
 const STATUS_ROWS = [
-  { width: 'w-24', badge: 'bg-[#e8f7ee]' },
-  { width: 'w-20', badge: 'bg-[#fff4e5]' },
-  { width: 'w-28', badge: 'bg-[#fdecec]' },
+  { width: 'w-24', badge: 'bg-[color:var(--c-green-bg)]' },
+  { width: 'w-20', badge: 'bg-[color:var(--c-amber-bg)]' },
+  { width: 'w-28', badge: 'bg-[color:var(--c-red-bg)]' },
 ]
 
 export function LandingFeatures() {
@@ -238,8 +241,8 @@ export function LandingFeatures() {
         <FeatureCard icon={Icon.inbox} title={tables.title} description={tables.text}>
           <div className="flex w-full max-w-[240px] flex-col gap-2">
             {STATUS_ROWS.map((row, index) => (
-              <span key={index} className={cn(tile, 'anim-in flex items-center justify-between gap-2.5 px-3 py-2.5', index === 0 && 'anim-sheen sheen-blue shadow-[0_0_0_1px_#bcd2ff,0_6px_16px_-6px_rgba(59,130,246,0.35)]')} style={{ animationDelay: `${index * 0.3}s` }}>
-                <span className={cn('block h-1.5 rounded-full bg-[#d4d4d8]', row.width)} />
+              <span key={index} className={cn(tile, 'anim-in flex items-center justify-between gap-2.5 px-3 py-2.5', index === 0 && 'anim-sheen sheen-blue shadow-[0_0_0_1px_var(--c-tint-line),0_6px_16px_-6px_rgba(59,130,246,0.35)]')} style={{ animationDelay: `${index * 0.3}s` }}>
+                <span className={cn('block h-1.5 rounded-full bg-[color:var(--c-bar)]', row.width)} />
                 <span className={cn('h-5 w-12 rounded-full', row.badge)} />
               </span>
             ))}
@@ -248,18 +251,18 @@ export function LandingFeatures() {
         <FeatureCard icon={Icon.phone} title={responsive.title} description={responsive.text}>
           <div className="relative h-[180px] w-[230px]">
             <div className={cn(tile, 'absolute left-0 top-4 flex h-[130px] w-[180px] gap-2 rounded-[12px] p-2')}>
-              <span className="w-8 rounded-[6px] bg-[#f4f4f6]" />
+              <span className="w-8 rounded-[6px] bg-[color:var(--c-sunk-2)]" />
               <span className="flex flex-1 flex-col gap-1.5">
-                <span className="h-8 rounded-[6px] bg-[#e8f0ff]" />
-                <span className="h-1.5 w-3/4 rounded-full bg-[#e4e4e7]" />
-                <span className="h-1.5 w-1/2 rounded-full bg-[#e4e4e7]" />
+                <span className="h-8 rounded-[6px] bg-[color:var(--c-tint)]" />
+                <span className="h-1.5 w-3/4 rounded-full bg-[color:var(--c-line-2)]" />
+                <span className="h-1.5 w-1/2 rounded-full bg-[color:var(--c-line-2)]" />
               </span>
             </div>
-            <div className="anim-float anim-sheen sheen-blue absolute bottom-0 right-0 flex h-[150px] w-[78px] flex-col gap-1.5 rounded-[16px] bg-white p-2 shadow-[0_0_0_1px_#e4e4e7,0_20px_40px_-16px_rgba(16,24,40,0.25)]">
-              <span className="mx-auto block h-1 w-6 rounded-full bg-[#e4e4e7]" />
-              <span className="h-8 rounded-[6px] bg-[#e8f0ff]" />
-              <span className="h-1.5 w-3/4 rounded-full bg-[#e4e4e7]" />
-              <span className="h-1.5 w-1/2 rounded-full bg-[#e4e4e7]" />
+            <div className="anim-float anim-sheen sheen-blue absolute bottom-0 right-0 flex h-[150px] w-[78px] flex-col gap-1.5 rounded-[16px] bg-card p-2 shadow-[0_0_0_1px_var(--c-line-2),0_20px_40px_-16px_rgba(16,24,40,0.25)]">
+              <span className="mx-auto block h-1 w-6 rounded-full bg-[color:var(--c-line-2)]" />
+              <span className="h-8 rounded-[6px] bg-[color:var(--c-tint)]" />
+              <span className="h-1.5 w-3/4 rounded-full bg-[color:var(--c-line-2)]" />
+              <span className="h-1.5 w-1/2 rounded-full bg-[color:var(--c-line-2)]" />
             </div>
           </div>
         </FeatureCard>
@@ -268,11 +271,11 @@ export function LandingFeatures() {
             <div className={cn(tile, 'anim-sheen sheen-blue flex flex-col justify-between rounded-[14px] p-4')}>
               <span className="text-[12.5px] text-muted-foreground">Revenue</span>
               <span className="font-display text-[26px] font-medium tracking-[-0.03em] text-ink">8.1M</span>
-              <span className="anim-ping w-fit rounded-full bg-[#e8f7ee] px-2 py-0.5 text-[12px] font-medium text-[#15803d]">+48%</span>
+              <span className="anim-ping w-fit rounded-full bg-[color:var(--c-green-bg)] px-2 py-0.5 text-[12px] font-medium text-[color:var(--c-green-fg)]">+48%</span>
             </div>
             <div className={cn(tile, 'flex items-end gap-2 rounded-[14px] p-4')}>
               {[30, 45, 38, 60, 52, 78, 92].map((height, index) => (
-                <span key={index} className={cn('anim-grow flex-1 rounded-t-[4px]', index === 6 ? 'bg-primary' : 'bg-[#cfe0ff]')} style={{ height: `${height}px`, animationDelay: `${index * 0.18}s` }} />
+                <span key={index} className={cn('anim-grow flex-1 rounded-t-[4px]', index === 6 ? 'bg-primary' : 'bg-[color:var(--c-tint-strong)]')} style={{ height: `${height}px`, animationDelay: `${index * 0.18}s` }} />
               ))}
             </div>
           </div>
@@ -280,26 +283,26 @@ export function LandingFeatures() {
         <FeatureCard icon={Icon.layers} title={states.title} description={states.text} className="md:col-span-3">
           <div className="flex items-center gap-4">
             {['loading', 'empty', 'error'].map((state) => (
-              <div key={state} className={cn('flex w-[190px] flex-col gap-3 rounded-[14px] bg-white p-4 shadow-[0_0_0_1px_#ececee]', state === 'empty' ? 'anim-float -translate-y-2 shadow-[0_0_0_1px_#ececee,0_20px_40px_-12px_rgba(16,24,40,0.2)]' : 'hidden opacity-80 sm:flex')}>
+              <div key={state} className={cn('flex w-[190px] flex-col gap-3 rounded-[14px] bg-card p-4 shadow-[0_0_0_1px_var(--c-line)]', state === 'empty' ? 'anim-float -translate-y-2 shadow-[0_0_0_1px_var(--c-line),0_20px_40px_-12px_rgba(16,24,40,0.2)]' : 'hidden opacity-80 sm:flex')}>
                 {state === 'loading' ? (
                   <>
-                    <span className="block h-2 w-full animate-pulse rounded-full bg-[#eceef1]" />
-                    <span className="block h-2 w-2/3 animate-pulse rounded-full bg-[#eceef1]" />
-                    <span className="block h-2 w-4/5 animate-pulse rounded-full bg-[#eceef1]" />
+                    <span className="block h-2 w-full animate-pulse rounded-full bg-[color:var(--c-bar-soft)]" />
+                    <span className="block h-2 w-2/3 animate-pulse rounded-full bg-[color:var(--c-bar-soft)]" />
+                    <span className="block h-2 w-4/5 animate-pulse rounded-full bg-[color:var(--c-bar-soft)]" />
                   </>
                 ) : state === 'empty' ? (
                   <>
-                    <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf1ff] text-primary">
+                    <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-[color:var(--c-tint)] text-primary">
                       <Icon.inbox className="h-4 w-4" />
                     </span>
-                    <span className="mx-auto block h-1.5 w-24 rounded-full bg-[#d4d4d8]" />
+                    <span className="mx-auto block h-1.5 w-24 rounded-full bg-[color:var(--c-bar)]" />
                     <span className="btn-blue anim-breathe anim-sheen mx-auto block h-6 w-16 rounded-[6px]" />
                   </>
                 ) : (
                   <>
-                    <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#fdecec] text-[16px] font-semibold text-[#b91c1c]">!</span>
-                    <span className="mx-auto block h-1.5 w-24 rounded-full bg-[#d4d4d8]" />
-                    <span className="mx-auto block h-6 w-16 rounded-[6px] shadow-[0_0_0_1px_#e4e4e7]" />
+                    <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-[color:var(--c-red-bg)] text-[16px] font-semibold text-[color:var(--c-red-fg)]">!</span>
+                    <span className="mx-auto block h-1.5 w-24 rounded-full bg-[color:var(--c-bar)]" />
+                    <span className="mx-auto block h-6 w-16 rounded-[6px] shadow-[0_0_0_1px_var(--c-line-2)]" />
                   </>
                 )}
               </div>
@@ -331,7 +334,7 @@ const IncludedArt = ({ index }: { index: number }) => {
         <span className="btn-blue anim-breathe anim-sheen h-8 w-28 rounded-[8px] text-[12.5px]">Button</span>
         <span className={cn(tile, 'flex h-8 w-40 items-center gap-2 px-2.5')}>
           <Icon.search className="h-3.5 w-3.5 text-muted-foreground" />
-          <span className="block h-1.5 w-16 rounded-full bg-[#e4e4e7]" />
+          <span className="block h-1.5 w-16 rounded-full bg-[color:var(--c-line-2)]" />
         </span>
         <span className="flex gap-1.5">
           {['bg-[#bbf7d0]', 'bg-[#fed7aa]', 'bg-[#bfdbfe]'].map((color, badge) => (
@@ -359,7 +362,7 @@ const IncludedArt = ({ index }: { index: number }) => {
       <div className={cn(tile, 'anim-sheen sheen-blue flex w-[220px] flex-col gap-2 rounded-[12px] p-3')}>
         {['Rp 8.073.740', 'Rp 4.200.000', 'Rp 611.000'].map((value, row) => (
           <span key={value} className="anim-in flex items-center justify-between text-[12.5px]" style={{ animationDelay: `${row * 0.3}s` }}>
-            <span className="block h-1.5 w-16 rounded-full bg-[#e4e4e7]" />
+            <span className="block h-1.5 w-16 rounded-full bg-[color:var(--c-line-2)]" />
             <span className="font-medium text-ink">{value}</span>
           </span>
         ))}
@@ -367,7 +370,7 @@ const IncludedArt = ({ index }: { index: number }) => {
     )
   if (index === 4)
     return (
-      <div className="anim-float anim-sheen relative flex h-24 w-[80px] flex-col justify-end gap-1.5 rounded-[6px] bg-[#e8f0ff] p-3 shadow-[0_0_0_1px_#bcd2ff]">
+      <div className="anim-float anim-sheen relative flex h-24 w-[80px] flex-col justify-end gap-1.5 rounded-[6px] bg-[color:var(--c-tint)] p-3 shadow-[0_0_0_1px_var(--c-tint-line)]">
         <span className="absolute left-3 top-3 text-[11px] font-semibold text-primary">README</span>
         <span className="block h-1.5 w-12 rounded-full bg-primary/60" />
         <span className="block h-1.5 w-8 rounded-full bg-primary/30" />
@@ -393,11 +396,11 @@ export function LandingSell() {
             const ItemIcon = INCLUDED_ICONS[index]
             return (
               <li key={item.title} data-reveal className="card-soft flex flex-col gap-1 p-2">
-                <div aria-hidden className={cn('dots-soft flex h-[210px] items-center justify-center overflow-hidden rounded-[16px] bg-[#f6f6f8] shadow-[0_0_0_1px_#ececee]', GLOW)}>
+                <div aria-hidden className={cn('dots-soft flex h-[210px] items-center justify-center overflow-hidden rounded-[16px] bg-[color:var(--c-sunk)] shadow-[0_0_0_1px_var(--c-line)]', GLOW)}>
                   <IncludedArt index={index} />
                 </div>
                 <div className="flex items-start gap-3.5 px-4 pb-5 pt-4">
-                  <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[10px] bg-white text-ink shadow-[0_0_0_1px_#e4e4e7,0_1px_2px_rgba(16,24,40,0.05)]">
+                  <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[10px] bg-card text-ink shadow-[0_0_0_1px_var(--c-line-2),0_1px_2px_rgba(16,24,40,0.05)]">
                     <ItemIcon className="h-4 w-4" />
                   </span>
                   <div className="flex flex-col gap-1 pt-1">
@@ -430,7 +433,7 @@ export function LandingPricing() {
     <section id="pricing" aria-label={t.nav.links[3].label} className={cn(CONTAINER, 'flex scroll-mt-16 flex-col gap-14 pt-36')}>
       <LandingHeading title={t.pricing.title} subtitle={t.pricing.subtitle} />
       <div className="mx-auto grid w-full max-w-[816px] gap-4 md:grid-cols-2">
-        <div data-reveal className="flex flex-col rounded-[22px] bg-gradient-to-b from-[#fafafa] to-[#f4f4f5] p-7 shadow-[0_0_0_1px_#e4e4e7,0_20px_40px_-20px_rgba(16,24,40,0.15)]">
+        <div data-reveal className="flex flex-col rounded-[22px] bg-gradient-to-b from-[var(--c-raise-top)] to-[var(--c-sunk-2)] p-7 shadow-[0_0_0_1px_var(--c-line-2),0_20px_40px_-20px_rgba(16,24,40,0.15)]">
           <span className="text-[17px] font-medium text-ink">{single.name}</span>
           <span className="mt-4 flex items-baseline gap-2">
             <span className="font-display text-[44px] font-medium leading-none tracking-[-0.03em] text-ink">{single.price}</span>
@@ -449,8 +452,8 @@ export function LandingPricing() {
             {single.cta}
           </a>
         </div>
-        <div data-reveal className="relative flex flex-col overflow-hidden rounded-[22px] bg-white p-7 shadow-[0_0_0_1.5px_#93b4ff,0_24px_60px_-20px_rgba(59,130,246,0.45)]">
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_50%_at_100%_0%,rgba(59,130,246,0.14),transparent_70%)]" />
+        <div data-reveal className="relative flex flex-col overflow-hidden rounded-[22px] bg-card p-7 shadow-[0_0_0_1.5px_var(--c-tint-ring),0_24px_60px_-20px_rgba(59,130,246,0.45)] dark:shadow-[0_0_0_1px_var(--c-tint-line),0_24px_60px_-24px_rgba(37,99,235,0.3)]">
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_50%_at_100%_0%,rgba(59,130,246,0.14),transparent_70%)] dark:opacity-50" />
           <span className="relative flex items-center gap-2 text-[17px] font-medium text-ink">
             <BrandMark className="h-6 w-6" />
             {bundle.name}
@@ -484,7 +487,7 @@ export function LandingFaq() {
     <section aria-label={t.faq.title} className={cn(CONTAINER, 'grid gap-10 pt-36 lg:grid-cols-[1fr_minmax(0,629px)] lg:gap-16')}>
       <div className="flex flex-col items-start gap-6">
         <h2 className="m-0 font-display text-[34px] font-medium leading-[1.08] tracking-[-0.03em] text-ink sm:text-section">{t.faq.title}</h2>
-        <div className="flex w-full max-w-[260px] flex-col gap-3 rounded-[14px] bg-paper p-4 shadow-[0_0_0_1px_#ececee]">
+        <div className="flex w-full max-w-[260px] flex-col gap-3 rounded-[14px] bg-paper p-4 shadow-[0_0_0_1px_var(--c-line)]">
           <span className="text-[14.5px] font-medium text-ink">{t.faq.helpTitle}</span>
           <span className="text-[13.5px] leading-[1.5] text-muted-foreground">{t.faq.helpText}</span>
           <a href="#" className="btn-light h-9 w-fit rounded-[9px] px-3.5 text-[14px]">
@@ -511,9 +514,9 @@ export function LandingClosing() {
   const { t } = useLocale()
   return (
     <section aria-label={t.closing.title} className={cn(CONTAINER, 'pb-28 pt-36')}>
-      <div data-reveal className="relative flex flex-col items-center overflow-hidden rounded-[28px] bg-gradient-to-b from-white to-[#f8f8f9] px-5 pb-16 pt-14 text-center shadow-[0_0_0_1px_#ececee]">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-60 bg-[radial-gradient(45%_70%_at_50%_0%,rgba(59,130,246,0.14),transparent_70%)]" />
-        <BrandMark className="relative h-[52px] w-[52px] drop-shadow-[0_8px_16px_rgba(37,99,235,0.35)]" />
+      <div data-reveal className="relative flex flex-col items-center overflow-hidden rounded-[28px] bg-gradient-to-b from-[var(--c-surface)] to-[var(--c-raise-bottom)] px-5 pb-16 pt-14 text-center shadow-[0_0_0_1px_var(--c-line)]">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-60 bg-[radial-gradient(45%_70%_at_50%_0%,rgba(59,130,246,0.14),transparent_70%)] dark:opacity-40" />
+        <BrandMark className="relative h-[52px] w-[52px] drop-shadow-[0_8px_16px_rgba(37,99,235,0.35)] dark:drop-shadow-[0_6px_14px_rgba(37,99,235,0.25)]" />
         <h2 className="relative m-0 mt-6 text-balance font-display text-[34px] font-medium leading-[1.08] tracking-[-0.03em] text-ink sm:text-section">{t.closing.title}</h2>
         <p className="relative m-0 mt-4 text-[17px] text-muted-foreground sm:text-lead">{t.closing.subtitle}</p>
         <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">

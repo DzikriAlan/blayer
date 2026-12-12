@@ -36,6 +36,78 @@
     --chart-4: 240 5% 4%;
     --chart-5: 240 5% 93%;
     --radius: 10px;
+    /* Warna permukaan ilustrasi landing */
+    --c-surface: #ffffff;
+    --c-line: #ececee;
+    --c-line-2: #e4e4e7;
+    --c-line-3: #f0f0f2;
+    --c-line-hover: #dcdde0;
+    --c-sunk: #f6f6f7;
+    --c-sunk-2: #f4f4f5;
+    --c-raise-top: #fafafa;
+    --c-raise-bottom: #f4f4f5;
+    --c-bar: #d4d4d8;
+    --c-bar-soft: #eceef1;
+    --c-tint: #e8f0ff;
+    --c-tint-soft: #f5f8ff;
+    --c-tint-strong: #cfe0ff;
+    --c-tint-line: #bcd2ff;
+    --c-tint-ring: #93b4ff;
+    --c-green-bg: #e8f7ee;
+    --c-amber-bg: #fff4e5;
+    --c-red-bg: #fdecec;
+    --c-green-fg: #15803d;
+    --c-red-fg: #b91c1c;
+    --c-dot: #d9dadf;
+  }
+  /* Mode gelap */
+  /* Mode gelap ala animos: dasar hampir hitam, kartu #0f0f10 bergaris #1c1c1c, teks putih dan abu #b3b3b3 */
+  .dark {
+    color-scheme: dark;
+    --background: 240 7% 2%;
+    --foreground: 0 0% 100%;
+    --ink: 0 0% 100%;
+    --nav: 0 0% 80%;
+    --paper: 240 3% 6%;
+    --card: 240 3% 6%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 3% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 225 93% 61%;
+    --primary-hover: 225 93% 66%;
+    --secondary: 240 3% 8%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 3% 10%;
+    --muted-foreground: 0 0% 70%;
+    --slate: 0 0% 45%;
+    --wash: 225 40% 9%;
+    --accent: 225 40% 11%;
+    --accent-foreground: 0 0% 100%;
+    --border: 0 0% 11%;
+    --input: 0 0% 16%;
+    --ring: 225 93% 61%;
+    --c-surface: #0f0f10;
+    --c-line: #1c1c1c;
+    --c-line-2: #262628;
+    --c-line-3: #18181a;
+    --c-line-hover: #333336;
+    --c-sunk: #08080a;
+    --c-sunk-2: #161618;
+    --c-raise-top: #111113;
+    --c-raise-bottom: #0b0b0c;
+    --c-bar: #36363a;
+    --c-bar-soft: #222225;
+    --c-tint: #141d36;
+    --c-tint-soft: #0f1527;
+    --c-tint-strong: #22346a;
+    --c-tint-line: #2a438c;
+    --c-tint-ring: #3f6ff8;
+    --c-green-bg: #0f2a1a;
+    --c-amber-bg: #33240f;
+    --c-red-bg: #331414;
+    --c-green-fg: #4ade80;
+    --c-red-fg: #f87171;
+    --c-dot: #1f1f22;
   }
 }
 
@@ -45,6 +117,12 @@
   }
   html {
     scroll-behavior: smooth;
+  }
+  /* Pergantian tema tanpa animasi warna yang tersendat */
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
   }
   body {
     @apply bg-background font-sans text-base text-foreground antialiased;
@@ -60,8 +138,32 @@
   }
   /* Tombol putih dengan cincin abu tipis */
   .btn-light {
-    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap bg-white font-medium text-ink transition-colors hover:bg-paper;
-    box-shadow: 0 0 0 1px #dcdde0, 0 1px 2px rgba(16, 24, 40, 0.06);
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap bg-card font-medium text-ink transition-colors hover:bg-paper;
+    box-shadow: 0 0 0 1px var(--c-line-hover), 0 1px 2px rgba(16, 24, 40, 0.06);
+  }
+  /* Di mode gelap tombol utama berbalik menjadi terang */
+  .dark .btn-dark {
+    color: #0a0a0b;
+    background-image: linear-gradient(#ffffff, #e4e4e7);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px -2px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+  }
+  /* Biru di mode gelap: sedikit lebih dalam, cahaya pendar dikurangi supaya tidak menyala */
+  .dark .btn-blue {
+    background-image: none;
+    background-color: #3f6ff8;
+    box-shadow: inset 0 2.5px 5px rgba(255, 255, 255, 0.35);
+  }
+  .dark .anim-breathe {
+    animation-name: a-breathe-dark;
+  }
+  .dark .sheen-blue {
+    --sheen-color: rgba(96, 165, 250, 0.1);
+  }
+  .dark .mgl-ch {
+    color: color-mix(in srgb, #60a5fa var(--mgl-p, 0%), hsl(var(--ink)));
+  }
+  .dark .btn-dark.sheen-dark {
+    --sheen-color: rgba(59, 130, 246, 0.18);
   }
   /* Tombol biru untuk paket berbayar */
   .btn-blue {
@@ -71,14 +173,14 @@
   }
   /* Pola titik halus di latar ilustrasi */
   .bg-dots {
-    background-image: radial-gradient(circle, #d9dadf 1px, transparent 1.5px);
+    background-image: radial-gradient(circle, var(--c-dot) 1px, transparent 1.5px);
     background-size: 20px 20px;
     background-position: 10px 10px;
   }
   /* Kartu fitur: abu sangat muda dengan cincin tipis */
   .card-soft {
     @apply rounded-[22px] bg-paper;
-    box-shadow: 0 0 0 1px #ececee;
+    box-shadow: 0 0 0 1px var(--c-line);
   }
   .scroll-hidden {
     scrollbar-width: none;
@@ -103,7 +205,7 @@
   .mgl-ch {
     display: inline-block;
     transform-origin: 50% 60%;
-    color: color-mix(in srgb, #3b82f6 var(--mgl-p, 0%), #0a0a0b);
+    color: color-mix(in srgb, #3b82f6 var(--mgl-p, 0%), hsl(var(--ink)));
     will-change: transform;
   }
   /* Animasi ilustrasi kartu yang berjalan terus */
@@ -221,6 +323,11 @@
   85%,
   100% {
     transform: translateX(100%);
+  }
+}
+@keyframes a-breathe-dark {
+  50% {
+    box-shadow: inset 0 2.5px 5px rgba(255, 255, 255, 0.35), 0 0 0 1px rgba(63, 111, 248, 0.4), 0 6px 18px -6px rgba(63, 111, 248, 0.5);
   }
 }
 @keyframes a-blink {

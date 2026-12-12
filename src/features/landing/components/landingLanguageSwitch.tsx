@@ -15,7 +15,7 @@ export default function LandingLanguageSwitch({ className }: { className?: strin
           onClick={() => setLocale(item)}
           className={cn(
             'h-full rounded-[7px] px-2.5 text-[13px] font-medium uppercase transition-colors',
-            item === locale ? 'bg-white text-ink shadow-[0_0_0_1px_#e4e4e7,0_1px_2px_rgba(16,24,40,0.06)]' : 'text-muted-foreground hover:text-ink',
+            item === locale ? 'bg-card text-ink shadow-[0_0_0_1px_var(--c-line-2),0_1px_2px_rgba(16,24,40,0.06)]' : 'text-muted-foreground hover:text-ink',
           )}
         >
           {item}

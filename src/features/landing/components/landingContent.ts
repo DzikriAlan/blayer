@@ -38,6 +38,8 @@ const en = {
     ],
     cta: 'Browse templates',
     language: 'Language',
+    toDark: 'Switch to dark mode',
+    toLight: 'Switch to light mode',
   },
   hero: {
     badge: 'New: Ledger finance dashboard',
@@ -45,7 +47,6 @@ const en = {
     lead: 'Finance and CRM templates from live products. Next.js code, from $49.',
     primary: 'Browse templates',
     secondary: 'See pricing',
-    showcase: { back: 'All templates', screens: 'Screens', live: 'Live', buy: 'Buy template', preview: 'Preview' },
   },
   stack: { label: 'Built with', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Responsive', 'Accessible'] },
   templates: {
@@ -174,6 +175,8 @@ const id: LandingCopy = {
     ],
     cta: 'Lihat template',
     language: 'Bahasa',
+    toDark: 'Ganti ke mode gelap',
+    toLight: 'Ganti ke mode terang',
   },
   hero: {
     badge: 'Baru: dashboard keuangan Ledger',
@@ -181,7 +184,6 @@ const id: LandingCopy = {
     lead: 'Template keuangan dan CRM dari produk yang sudah dipakai. Kode Next.js, mulai $49.',
     primary: 'Lihat template',
     secondary: 'Lihat harga',
-    showcase: { back: 'Semua template', screens: 'Layar', live: 'Live', buy: 'Beli template', preview: 'Pratinjau' },
   },
   stack: { label: 'Dibuat dengan', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Responsif', 'Aksesibel'] },
   templates: {
