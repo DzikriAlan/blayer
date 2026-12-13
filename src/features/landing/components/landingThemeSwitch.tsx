@@ -1,13 +1,11 @@
 import { useEffect, useSyncExternalStore } from 'react'
 
 import { cn } from '@/shared/lib/utils'
+import { THEME_KEY, THEME_SCRIPT } from '@/shared/lib/themeScript'
 import { useLocale } from './landingLocale'
 
-export const THEME_KEY = 'blayer-theme'
+export { THEME_KEY, THEME_SCRIPT }
 const CHANGE_EVENT = 'blayer-theme-change'
-
-// Dijalankan di <head> sebelum halaman tampil supaya tidak berkedip: pilihan tersimpan, kalau belum ada ikut sistem
-export const THEME_SCRIPT = `try{var t=localStorage.getItem('${THEME_KEY}');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.classList.toggle('dark',t==='dark')}catch(e){}`
 
 const subscribe = (onChange: () => void) => {
   const media = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null

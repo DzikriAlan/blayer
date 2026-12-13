@@ -1,3 +1,9 @@
+const { createHash } = require('crypto')
+const { THEME_SCRIPT } = require('./src/shared/lib/themeScript')
+
+// Skrip tema di <head> harus jalan sebelum halaman tampil; hash-nya mengizinkan hanya skrip itu
+const themeScriptHash = `'sha256-${createHash('sha256').update(THEME_SCRIPT).digest('base64')}'`
+
 const getContentSecurityPolicy = () => {
   const supabase = (
     process.env.SUPABASE_URL ||
@@ -13,7 +19,7 @@ const getContentSecurityPolicy = () => {
     "frame-ancestors 'none'",
     "frame-src 'none'",
     "object-src 'none'",
-    "script-src 'self'",
+    `script-src 'self' ${themeScriptHash}`,
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${supabase}`.trim(),
     "font-src 'self' data:",

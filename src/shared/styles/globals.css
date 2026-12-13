@@ -124,6 +124,16 @@
   html.theme-switching *::after {
     transition: none !important;
   }
+  /* Sembunyikan isi sampai teks berbahasa Indonesia siap; tetap tampil setelah 1,5 detik bila skrip gagal */
+  html.locale-pending #__next {
+    visibility: hidden;
+    animation: locale-reveal 0s linear 1.5s forwards;
+  }
+  @keyframes locale-reveal {
+    to {
+      visibility: visible;
+    }
+  }
   body {
     @apply bg-background font-sans text-base text-foreground antialiased;
   }

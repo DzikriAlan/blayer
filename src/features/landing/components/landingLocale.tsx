@@ -1,8 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from 'react'
 
+import { LOCALE_KEY } from '@/shared/lib/themeScript'
+
 import { COPY, type LandingCopy, type Locale } from './landingContent'
 
-const STORAGE_KEY = 'blayer-locale'
+const STORAGE_KEY = LOCALE_KEY
 const CHANGE_EVENT = 'blayer-locale-change'
 
 interface LocaleValue {
@@ -30,6 +32,8 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale
+    // Teks sudah sesuai bahasa tersimpan: halaman boleh tampil
+    if (locale === readLocale()) document.documentElement.classList.remove('locale-pending')
   }, [locale])
 
   const setLocale = useCallback((next: Locale) => {

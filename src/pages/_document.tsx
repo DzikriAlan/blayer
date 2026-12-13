@@ -1,6 +1,6 @@
 import { Html, Head, Main, NextScript } from "next/document";
 
-import { THEME_SCRIPT } from "@/features/landing/components/landingThemeSwitch";
+import { THEME_SCRIPT } from "@/shared/lib/themeScript";
 import { fontClassName } from "@/shared/styles/fonts";
 
 export default function Document() {
